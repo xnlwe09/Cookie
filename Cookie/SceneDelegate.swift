@@ -15,9 +15,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: windowScene)
-        window?.rootViewController = MyViewController()
+        let rootVC = MyViewController() // 여기부터
+        let navController = UINavigationController(rootViewController: rootVC)
+        window?.rootViewController = navController // 여기까지
         window?.makeKeyAndVisible()
     }
+
+//        window?.rootViewController = MyViewController()
 
 
     func sceneDidDisconnect(_ scene: UIScene) {
